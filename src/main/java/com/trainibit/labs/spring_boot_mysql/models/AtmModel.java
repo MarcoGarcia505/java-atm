@@ -1,63 +1,57 @@
 package com.trainibit.labs.spring_boot_mysql.models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
+
+import java.util.List;
 
 @Entity
-@Table(name="atm")
+@Table(name = "atm")
 public class AtmModel {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column
-    private String type;
+    private String number;
 
-    @Column
-    private int quantity;
+    @ManyToOne
+    @JoinColumn(name = "brach_id")
+    private BranchModel brach;
 
-    @Column
-    private double denomination;
+    @OneToMany(mappedBy = "atm", cascade = CascadeType.ALL)
+    private List<CashModel> cash;
 
-    @Column
-    private double total;
+    public BranchModel getBrach() {
+        return brach;
+    }
 
-    public long getId() {
+    public void setBrach(BranchModel brach) {
+        this.brach = brach;
+    }
+
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public String getType() {
-        return type;
+    public String getNumber() {
+        return number;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setNumber(String number) {
+        this.number = number;
     }
 
-    public int getQuantity() {
-        return quantity;
+    public List<CashModel> getCash() {
+        return cash;
     }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    public double getTotal() {
-        return total;
-    }
-
-    public void setTotal(double total) {
-        this.total = total;
-    }
-
-    public double getDenomination() {
-        return denomination;
-    }
-
-    public void setDenomination(double denomination) {
-        this.denomination = denomination;
+    public void setCash(List<CashModel> cash) {
+        this.cash = cash;
     }
 }
